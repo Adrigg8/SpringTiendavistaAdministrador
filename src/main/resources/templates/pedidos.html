@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+
+<div class="container">
+    <br>
+    <div class="row">
+
+
+        <div class="col-md-12">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Nombre Cliente</th>
+                    <th scope="col">Apellido1</th>
+                    <th scope="col">Apellido2</th>
+                    <th scope="col">Fecha de pedida</th>
+                    <th scope="col">Metodo de pago</th>
+                    <th scope="col">Estado del envio</th>
+                    <th scope="col">Numero de Factura</th>
+                    <th scope="col">Importe total</th>
+                    <th scope="col">Estados del pedido</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="table-active" th:each="pedido:${pedidos}">
+                    <td th:text="${pedido.id}">Producto ID</td>
+
+                    <td th:text="${pedido.usuario.nombre}"></td>
+                    <td th:text="${pedido.usuario.apellido1}"></td>
+                    <td th:text="${pedido.usuario.apellido2}"></td>
+                    <td th:text="${pedido.fecha}"></td>
+                    <td th:text="${pedido.metodoPago}"></td>
+                    <td th:text="${pedido.estado}"></td>
+                    <td th:text="${pedido.numFactura}"></td>
+                    <td th:text="${pedido.total}+'€'"></td>
+                    <td class="align-content-center">
+                        <a th:if="${pedido.estado.equals('PC') == false}" th:href="@{/pedidos/productoModificarPC(id=${pedido.id})}" class="btn btn-warning">Pendiente de Cancelacion</a><br>
+                        <a th:if="${pedido.estado.equals('PE') == false}" th:href="@{/pedidos/productoModificarPE(id=${pedido.id})}" class="btn btn-light">Pendiente de Envio</a><br>
+                        <a th:if="${pedido.estado.equals('E') == false}" th:href="@{/pedidos/productoModificarE(id=${pedido.id})}" class="btn btn-success">Enviado</a><br>
+                        <a th:if="${pedido.estado.equals('C') == false}" th:href="@{/pedidos/productoModificarC(id=${pedido.id})}" class="btn btn-danger">Cancelado</a><br>
+
+                    </td>
+                    <td>
+                        <a th:href="@{/pedidos/verDetalles(id=${pedido.id})}" class="btn btn-primary">Ver detalles</a>
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

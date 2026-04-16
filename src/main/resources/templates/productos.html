@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+
+<div class="container">
+    <br>
+    <div class="row">
+
+
+        <div class="col-md-12">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Categoria</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Descripcion</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Impuestos</th>
+                    <th scope="col">Imagen</th>
+                    <th scope="col">Baja</th>
+                    <th scope="col">Fecha Alta</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="table-active" th:each="producto:${productos}">
+                    <td th:text="${producto.id}">Producto ID</td>
+                    <td th:text="${producto.categoria.nombre}"></td>
+                    <td th:text="${producto.nombre}"></td>
+                    <td th:text="${producto.descripcion}"></td>
+                    <td th:text="${producto.precio}+'€'"></td>
+                    <td th:text="${producto.stock}"></td>
+                    <td th:text="${producto.impuesto}"></td>
+                    <td><img width="100px" th:src="${producto.imagen}"></td>
+                    <td th:if="${producto.baja} == 1">Estado: Alta</td>
+                    <td th:if="${producto.baja} == 0">Estado: Baja</td>
+                    <td th:text="${producto.fechaAlta}"></td>
+                    <td><a th:href="@{/productos/productoModificar(id=${producto.id})}" class="btn btn-primary">Modificar</a>
+                        <a th:if="${producto.baja} == 1" th:href="@{/productos/productoBajar(id=${producto.id})}" class="btn btn-danger">Dar de baja</a>
+                        <a th:if="${producto.baja} == 0" th:href="@{/productos/productoAlta(id=${producto.id})}" class="btn btn-success">Dar de alta</a>
+                    </td>
+                </tr>
+
+                </tbody>
+
+                <a th:href="@{/productos/productoAdd}" class="btn btn-primary">Añadir</a>
+            </table>
+
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

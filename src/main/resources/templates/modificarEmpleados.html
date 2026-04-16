@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+<div class="container">
+  <br>
+  <div class="row">
+    <div class="col-md-4">
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">Modifique el objeto:</div>
+        <div class="card-body">
+          <form action="#" th:action="@{/empleados/empleadoModificado}" th:object="${empleado}" method="post">
+            <div class="form-group visually-hidden">
+              <label>ID:</label>
+              <input type="text" required  class="form-control visually-hidden" th:field="*{id}" placeholder="ID">
+            </div>
+            <div class="form-group visually-hidden">
+              <label>ID:</label>
+              <input type="text" required  class="form-control visually-hidden" th:field="*{idRol}" placeholder="ID">
+            </div>
+            <div class="form-group">
+              <label>Email:</label>
+              <input type="text" required class="form-control" th:field="*{email}" placeholder="ID Categoria">
+            </div>
+            <div class="form-group">
+              <label>Clave/Contraseña:</label>
+              <input type="text" required class="form-control" th:field="*{clave}" placeholder="Nombre">
+            </div>
+            <div class="form-group">
+              <label>Nombre:</label>
+              <input type="text" required class="form-control" th:field="*{nombre}" placeholder="Descripcion">
+
+            </div>
+            <div class="form-group">
+              <label>Apellido1:</label>
+              <input type="text" required class="form-control" th:field="*{apellido1}" placeholder="precio">
+            </div>
+            <div class="form-group">
+              <label>Apellido2:</label>
+              <input type="text" required class="form-control" th:field="*{apellido2}" placeholder="Stock">
+            </div>
+            <div class="form-group">
+              <label>Direccion:</label>
+              <input type="text" required class="form-control" th:field="*{direccion}" placeholder="impuesto">
+            </div>
+            <div class="form-group">
+              <label>Provincia:</label>
+              <input type="text" required class="form-control" th:field="*{provincia}" placeholder="impuesto">
+            </div>
+            <div class="form-group">
+              <label>Localidad:</label>
+              <input type="text" required class="form-control" th:field="*{localidad}" placeholder="impuesto">
+            </div>
+            <div class="form-group">
+              <label>Telefono:</label>
+              <input type="text" required class="form-control" th:field="*{telefono}" placeholder="impuesto">
+            </div>
+            <div class="form-group">
+              <label>DNI/NIE:</label>
+              <input type="text" required class="form-control" th:field="*{dni}" placeholder="impuesto">
+            </div>
+            <div class="form-group">
+              <label>Imagen</label>
+              <p class="text-muted">Inserte la URL de la imagen</p>
+              <input type="text" required class="form-control" th:field="*{imagen}" placeholder="Imagen URL">
+            </div>
+            <div class="form-group visually-hidden">
+              <label>Baja:</label>
+              <input type="text" required  class="form-control visually-hidden" th:field="*{baja}" placeholder="ID">
+            </div>
+            <div class="form-group visually-hidden">
+              <label>fechaAlta:</label>
+              <input type="text" required  class="form-control visually-hidden" th:field="*{fechaAlta}" placeholder="ID">
+            </div>
+            <button type="submit" value="Modificar" class="btn btn-primary">Modificar</button>
+
+          </form>
+        </div>
+      </div>
+      <br><br><br>
+    </div>
+  </div>
+</body>
+</html>

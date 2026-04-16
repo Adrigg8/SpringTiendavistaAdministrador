@@ -1,0 +1,89 @@
+package com.example.vistaadministrador.DAO;
+
+import javax.persistence.*;
+import java.sql.Timestamp;
+import java.util.Objects;
+
+@Entity
+public class Valoraciones {
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @Column(name = "id")
+    private int id;
+    @Basic
+    @Column(name = "id_producto")
+    private Integer idProducto;
+    @Basic
+    @Column(name = "id_usuario")
+    private Integer idUsuario;
+    @Basic
+    @Column(name = "valoracion")
+    private Integer valoracion;
+    @Basic
+    @Column(name = "comentario")
+    private String comentario;
+    @Basic
+    @Column(name = "fecha")
+    private Timestamp fecha;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public Integer getIdProducto() {
+        return idProducto;
+    }
+
+    public void setIdProducto(Integer idProducto) {
+        this.idProducto = idProducto;
+    }
+
+    public Integer getIdUsuario() {
+        return idUsuario;
+    }
+
+    public void setIdUsuario(Integer idUsuario) {
+        this.idUsuario = idUsuario;
+    }
+
+    public Integer getValoracion() {
+        return valoracion;
+    }
+
+    public void setValoracion(Integer valoracion) {
+        this.valoracion = valoracion;
+    }
+
+    public String getComentario() {
+        return comentario;
+    }
+
+    public void setComentario(String comentario) {
+        this.comentario = comentario;
+    }
+
+    public Timestamp getFecha() {
+        return fecha;
+    }
+
+    public void setFecha(Timestamp fecha) {
+        this.fecha = fecha;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Valoraciones that = (Valoraciones) o;
+        return id == that.id && Objects.equals(idProducto, that.idProducto) && Objects.equals(idUsuario, that.idUsuario) && Objects.equals(valoracion, that.valoracion) && Objects.equals(comentario, that.comentario) && Objects.equals(fecha, that.fecha);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, idProducto, idUsuario, valoracion, comentario, fecha);
+    }
+}

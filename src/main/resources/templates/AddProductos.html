@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+<div class="container">
+    <br>
+    <div class="row">
+        <div class="col-md-4">
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">Modifique el objeto:</div>
+                <div class="card-body">
+                    <form action="#" th:action="@{/productos/productoModificado}" th:object="${productos}" method="post">
+                        <div class="form-group visually-hidden">
+                            <label>ID:</label>
+                            <input type="text" required  class="form-control visually-hidden" th:field="*{id}" placeholder="ID">
+                        </div>
+                        <div class="form-group">
+                            <label>ID Categoria:</label>
+                            <input type="text" required class="form-control" th:field="*{idCategoria}" placeholder="ID Categoria">
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" required class="form-control" th:field="*{nombre}" placeholder="Nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripcion:</label>
+                            <input type="text" required class="form-control" th:field="*{descripcion}" placeholder="Descripcion">
+
+                        </div>
+                        <div class="form-group">
+                            <label>Precio:</label>
+                            <input type="number" required class="form-control" th:field="*{precio}" placeholder="precio">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock:</label>
+                            <input type="number" required class="form-control" th:field="*{stock}" placeholder="Stock">
+                        </div>
+                        <div class="form-group">
+                            <label>Impuesto:</label>
+                            <input type="number" required class="form-control" th:field="*{impuesto}" placeholder="impuesto">
+                        </div>
+                        <div class="form-group visually-hidden">
+                            <label class="visually-hidden">Baja:</label>
+                            <input  type="number" required class="visually-hidden form-control" th:field="*{baja}" placeholder="Baja">
+                        </div>
+                        <div class="form-group visually-hidden">
+                            <label class="visually-hidden">fechaalta:</label>
+                            <input  type="date" required class="visually-hidden form-control" th:field="*{fechaAlta}"  placeholder="fechaAlta">
+                        </div>
+                        <div class="form-group">
+                            <label>Imagen</label>
+                            <p class="text-muted">Inserte la URL de la imagen</p>
+                            <input type="text" required class="form-control" th:field="*{imagen}" placeholder="Imagen URL">
+                        </div>
+
+                        <button type="submit" value="Modificar" class="btn btn-primary">Añadir</button>
+
+                    </form>
+                </div>
+            </div>
+            <br><br><br>
+        </div>
+        <div class="col-md-4">
+            <h3>Tabla de IDs de Categorias</h3>
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <td>ID</td>
+                    <td>Nombre</td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="table-active" th:each="categoria:${categorias}">
+                    <td th:text="${categoria.id}"></td>
+                    <td th:text="${categoria.nombre}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

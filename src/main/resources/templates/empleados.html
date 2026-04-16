@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+
+<div class="container">
+    <br>
+    <div class="row" style="margin-left:-123px">
+
+
+        <div class="col-md-12">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Rol</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Clave/Contraseña</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Primer Apellido</th>
+                    <th scope="col">Segundo Apellido</th>
+                    <th scope="col">Direccion</th>
+                    <th scope="col">Provincia</th>
+                    <th scope="col">Localidad</th>
+                    <th scope="col">Telefono</th>
+                    <th scope="col">DNI</th>
+                    <th scope="col">Imagen</th>
+                    <th scope="col">Baja</th>
+                    <th scope="col">Fecha Alta</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="table-active" th:each="empleado:${empleados}">
+                    <td th:text="${empleado.id}">Producto ID</td>
+                    <td th:text="${empleado.idRol}"></td>
+                    <td th:text="${empleado.email}"></td>
+                    <td th:text="${empleado.clave}"></td>
+                    <td th:text="${empleado.nombre}"></td>
+                    <td th:text="${empleado.apellido1}"></td>
+                    <td th:text="${empleado.apellido2}"></td>
+                    <td th:text="${empleado.direccion}"></td>
+                    <td th:text="${empleado.provincia}"></td>
+                    <td th:text="${empleado.localidad}"></td>
+                    <td th:text="${empleado.telefono}"></td>
+                    <td th:text="${empleado.dni}"></td>
+                    <td><img width="100px" th:src="${empleado.imagen}"></td>
+                    <td th:if="${empleado.baja} == 1">Estado: Alta</td>
+                    <td th:if="${empleado.baja} == 0">Estado: Baja</td>
+                    <td th:text="${empleado.fechaAlta}"></td>
+                    <td><a th:href="@{/empleados/empleadoModificar(id=${empleado.id})}" class="btn btn-primary">Modificar</a>
+                        <a th:if="${empleado.baja} == 1" th:href="@{/empleados/empleadoBajar(id=${empleado.id})}" class="btn btn-danger">Dar de baja</a>
+                        <a th:if="${empleado.baja} == 0" th:href="@{/empleados/empleadoAlta(id=${empleado.id})}" class="btn btn-success">Dar de Alta</a>
+                    </td>
+                </tr>
+
+                </tbody>
+
+                <a th:href="@{/empleados/empleadoAdd}" class="btn btn-primary">Añadir</a>
+            </table>
+
+
+        </div>
+    </div>
+</div>
+</body>
+</html>

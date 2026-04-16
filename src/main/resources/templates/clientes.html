@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+
+<div class="container">
+  <br>
+  <div class="row" style="margin-left:-123px">
+
+
+    <div class="col-md-12">
+      <table class="table table-hover">
+        <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Rol</th>
+          <th scope="col">Email</th>
+          <th scope="col">Clave/Contraseña</th>
+          <th scope="col">Nombre</th>
+          <th scope="col">Primer Apellido</th>
+          <th scope="col">Segundo Apellido</th>
+          <th scope="col">Direccion</th>
+          <th scope="col">Provincia</th>
+          <th scope="col">Localidad</th>
+          <th scope="col">Telefono</th>
+          <th scope="col">DNI</th>
+          <th scope="col">Imagen</th>
+          <th scope="col">Baja</th>
+          <th scope="col">Fecha Alta</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="table-active" th:each="cliente:${clientes}">
+          <td th:text="${cliente.id}">Producto ID</td>
+          <td th:text="${cliente.idRol}"></td>
+          <td th:text="${cliente.email}"></td>
+          <td th:text="${cliente.clave}"></td>
+          <td th:text="${cliente.nombre}"></td>
+          <td th:text="${cliente.apellido1}"></td>
+          <td th:text="${cliente.apellido2}"></td>
+          <td th:text="${cliente.direccion}"></td>
+          <td th:text="${cliente.provincia}"></td>
+          <td th:text="${cliente.localidad}"></td>
+          <td th:text="${cliente.telefono}"></td>
+          <td th:text="${cliente.dni}"></td>
+          <td><img width="100px" th:src="${cliente.imagen}"></td>
+          <td th:if="${cliente.baja} == 1">Estado: Alta</td>
+          <td th:if="${cliente.baja} == 0">Estado: Baja</td>
+          <td th:text="${cliente.fechaAlta}"></td>
+          <td><a th:href="@{/clientes/clienteModificar(id=${cliente.id})}" class="btn btn-primary">Modificar</a>
+            <a th:if="${cliente.baja} == 1" th:href="@{/clientes/clientesBajar(id=${cliente.id})}" class="btn btn-danger">Dar de baja</a>
+            <a th:if="${cliente.baja} == 0" th:href="@{/clientes/clientesAlta(id=${cliente.id})}" class="btn btn-success">Dar de Alta</a>
+          </td>
+        </tr>
+
+        </tbody>
+
+        <a th:href="@{/clientes/clienteAdd}" class="btn btn-primary">Añadir</a>
+      </table>
+
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

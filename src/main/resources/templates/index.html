@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+<div class="container">
+    <br>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <img class="card-img-top" src="https://d1nhio0ox7pgb.cloudfront.net/_img/o_collection_png/green_dark_grey/512x512/plain/box_open.png" alt="productos">
+                <div class="card-body">
+                        <h4 class="card-title">Administrar Productos</h4>
+                        <p class="card-text">Zona de modificacion de lo relacionado con productos. Productos y Categorias</p>
+                        <a class="btn btn-primary" th:href="@{/productos}">Modificar productos</a><a class="btn btn-primary" th:href="@{/categorias}">Modificar Categorias</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <img class="card-img-top" src="https://cdn.icon-icons.com/icons2/933/PNG/512/user-shape_icon-icons.com_72487.png" alt="clientes">
+                <div class="card-body">
+
+                        <h4 class="card-title">Administrar Clientes</h4>
+                        <p class="card-text">Zona de administracion de Clientes</p>
+                    <a class="btn btn-primary" th:href="@{/clientes}">Modificar Clientes</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3" th:if="${session.usuarioSesion.idRol} == 1">
+            <div class="card">
+                <img class="card-img-top" src="https://flaticons.net/icon.php?slug_category=people&slug_icon=employee" alt="empleados">
+                <div class="card-body">
+
+                        <h4 class="card-title">Administrar Empleados</h4>
+                        <p class="card-text">Zona de administracion de Empleados</p>
+                    <a class="btn btn-primary" th:href="@{/empleados}">Modificar Empleados</a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card">
+                <img class="card-img-top" src="https://static.vecteezy.com/system/resources/thumbnails/002/206/240/small/fast-delivery-icon-free-vector.jpg" alt="pedidos">
+                <div class="card-body">
+
+                        <h4 class="card-title">Administrar Pedidos</h4>
+                        <p class="card-text">Zona de administracion de Pedidos</p>
+                        <a th:href="@{/pedidos}"><button class="btn btn-primary">Cambiar estados de pedidos</button></a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

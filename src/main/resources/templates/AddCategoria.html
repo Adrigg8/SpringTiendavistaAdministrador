@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+<div class="container">
+  <br>
+  <div class="row">
+    <div class="col-md-4">
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-header">Modifique la Categoria:</div>
+        <div class="card-body">
+          <form action="#" th:action="@{/categorias/categoriaModificada}" th:object="${categorias}"
+                method="post">
+            <div class="form-group visually-hidden">
+              <label>ID:</label>
+              <input type="text" required class="form-control visually-hidden" th:field="*{id}"
+                     placeholder="ID">
+            </div>
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" required  class="form-control" th:field="*{nombre}" placeholder="Nombre">
+            </div>
+            <label>Descripcion:</label>
+            <input type="text" required class="form-control" th:field="*{descripcion}"
+                   placeholder="Descripcion">
+            <button type="submit" value="Modificar" class="btn btn-primary">Modificar</button>
+
+          </form>
+        </div>
+
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+
+</body>
+</html>

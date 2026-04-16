@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>Zona de administrador</title>
+    <link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" th:href="@{/index}">Zona de administrador</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor03" aria-controls="navbarColor03" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarColor03">
+            <ul class="navbar-nav me-auto" th:if="${session.usuarioSesion} != null">
+                <li class="nav-item">
+                    <a class="nav-link active" th:href="@{/index}">Home
+                        <span class="visually-hidden">(current)</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/productos}">Productos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/clientes}">Clientes</a>
+                </li>
+                <div th:if="${session.usuarioSesion != null}">
+                    <li class="nav-item" th:if="${session.usuarioSesion.getIdRol()== 1}">
+                        <a class="nav-link" th:href="@{/empleados}">Empleados</a>
+                    </li>
+                </div>
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/pedidos}">pedidos</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav d-flex" th:if="${session.usuarioSesion} == null">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}">Log In</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav d-flex" th:if="${session.usuarioSesion} != null">
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/logout}">Log out</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <br>
+    <div class="row">
+
+        <div class="col-md-3"></div>
+        <div class="col-md-3">
+            <br> <br>
+            <div class="card">
+                <div class="card-header">Login Administrador</div>
+                <div class="card-body">
+                </div>
+
+                <form th:action="@{/login/submit}" th:object="${usuario}" method="post">
+                    <div class="form-group">
+                        <label>Correo Electronico:</label>
+                        <input type="email" class="form-control" name="emailUsuario"
+                               placeholder="Introduzca su usario.">
+                        <small id="emailHelp" class="form-text text-muted">Solo admite el correo electronico</small>
+                    </div>
+                    <div class="form-group">
+                        <label>contraseña:</label>
+                        <input type="password" class="form-control" id="floatingPassword" name="passwordUsuario"
+                               placeholder="Introduzca su contraseña.">
+                    </div>
+                    <br>
+                    <button type="submit" class="btn btn-success">IniciarSesion</button>
+                    <br/> <br>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <br> <br>
+            <div class="card">
+                <div class="card-header">Login Empleado</div>
+                <div class="card-body">
+                </div>
+
+                <form th:action="@{/login/submitTrabajador}" th:object="${usuario}" method="post">
+                    <div class="form-group">
+                        <label>Correo Electronico:</label>
+                        <input type="email" class="form-control" name="emailUsuario"
+                               placeholder="Introduzca su usario.">
+                        <small id="emailHelp" class="form-text text-muted">Solo admite el correo electronico</small>
+                    </div>
+                    <div class="form-group">
+                        <label>contraseña:</label>
+                        <input type="password" class="form-control" id="floatingPassword" name="passwordUsuario"
+                               placeholder="Introduzca su contraseña.">
+                    </div>
+                    <br>
+                    <button type="submit" class="btn btn-success">IniciarSesion</button>
+                    <br/> <br>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

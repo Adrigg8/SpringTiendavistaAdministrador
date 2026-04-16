@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head th:replace="@{/layout/layout.html} :: head"></head>
+<body>
+<nav th:replace="@{/layout/layout.html} :: navbar"></nav>
+
+
+<div class="container">
+    <br>
+    <div class="row">
+        <div class="col-md-12">
+            <a th:href="@{/categorias/categoriaAdd}" class="btn btn-success">Añadir nueva categoria</a>
+            <table class="table table-hover">
+            <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Nombre Categoria</th>
+                <th scope="col">Descripcion</th>
+            </tr>
+            </thead>
+                <tbody>
+                <tr class="table-active" th:each="categoria:${categorias}">
+                    <td th:text="${categoria.id}">Producto ID</td>
+                    <td th:text="${categoria.nombre}">Nombre de la categoria</td>
+                    <td th:text="${categoria.descripcion}">Descripcion</td>
+                    <td><a th:href="@{/categorias/categoriaModificar(id=${categoria.id})}" class="btn btn-primary">Modificar</a>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
